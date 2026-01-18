@@ -23,7 +23,8 @@ public class OpenRouterWebClientConfig {
                                          @Value ("${openrouter.referer}") String referer,
                                          @Value ("${openrouter.app-name}") String appName
     ){
-        return WebClient.builder().baseUrl(baseUrl).defaultHeader(HttpHeaders.AUTHORIZATION, "Bearer " + apiKey)
+        return WebClient.builder().baseUrl(baseUrl)
+                .defaultHeader(HttpHeaders.AUTHORIZATION, "Bearer " + apiKey)
                 .defaultHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
                 .defaultHeader("HTTP-Referer", referer)
                 .defaultHeader("X-Title", appName)
